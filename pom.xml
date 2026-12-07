@@ -56,8 +56,20 @@
         </dependency>
         <dependency>
             <groupId>org.osgi</groupId>
-            <artifactId>osgi.core</artifactId>
-            <version>8.0.0</version>
+            <artifactId>org.osgi.framework</artifactId>
+            <version>1.10.0</version>
+            <scope>compile</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.osgi</groupId>
+            <artifactId>org.osgi.resource</artifactId>
+            <version>1.0.1</version>
+            <scope>compile</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.osgi</groupId>
+            <artifactId>org.osgi.util.tracker</artifactId>
+            <version>1.5.3</version>
             <scope>compile</scope>
         </dependency>
         <dependency>
@@ -264,15 +276,12 @@
                                         <exclude>org.apache.geronimo.specs:geronimo-json_1.1_spec</exclude>
                                         <!-- not needed, jakarta.json is used -->
                                         <exclude>org.osgi:org.osgi.core</exclude>
-                                        <!-- contained in org.osgi:osgi.core -->
+                                        <exclude>org.osgi:osgi.core</exclude>
+                                        <!-- required APIs supplied by granular OSGi dependencies -->
                                         <exclude>org.osgi:org.osgi.service.configurator</exclude>
                                         <!-- wrongly flagged to be needed by cm.json -->
                                         <exclude>org.osgi:org.osgi.service.feature</exclude>
                                         <!-- Optional dependency for feature model -->
-                                        <exclude>org.osgi:org.osgi.framework</exclude>
-                                        <!-- Included via osgi.core -->
-                                        <exclude>org.osgi:org.osgi.resource</exclude>
-                                        <!-- Included via osgi.core -->
                                     </excludes>
                                 </requireProvidedDependenciesInRuntimeClasspath>
                             </rules>
